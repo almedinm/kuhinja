@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="bs">
+<head>
+<meta charset="UTF-8">
+<title>Kalkulator kuhinjskih elemenata</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 30px; }
+label { display: block; margin-top: 15px; }
+button { margin-top: 20px; padding: 10px 15px; }
+#rezultat { margin-top: 20px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h2>Kalkulator kuhinjskih elemenata</h2>
+
+<label>Tip elementa:
+<select id="tip">
+  <option value="donji">Donji</option>
+  <option value="gornji">Gornji</option>
+</select>
+</label>
+
+<label>Širina elementa (cm):
+<select id="sirina">
+  <option value="40">40</option>
+  <option value="50">50</option>
+  <option value="60">60</option>
+  <option value="70">70</option>
+  <option value="80">80</option>
+</select>
+</label>
+
+<label>Broj vrata:
+<select id="vrata">
+  <option value="1">1 vrata</option>
+  <option value="2">2 vrata</option>
+</select>
+</label>
+
+<label>Visina elementa (cm):
+<input type="number" id="visina" value="72" min="30" max="220">
+</label>
+
+<button onclick="racunaj()">Izračunaj</button>
+
+<div id="rezultat"></div>
+
+<script>
+function racunaj() {
+    const debljina = 1.8; // cm
+    const dubinaDonji = 56;
+    const dubinaGornji = 32;
+
+    let tip = document.getElementById("tip").value;
+    let sirina = parseInt(document.getElementById("sirina").value);
+    let vrata = parseInt(document.getElementById("vrata").value);
+    let visina = parseInt(document.getElementById("visina").value);
+
+    let dubina = tip === "donji" ? dubinaDonji : dubinaGornji;
+
+    // Donji elementi imaju ukrute/gornju ploču za radnu ploču
+    let dijelovi = [];
+
+    if(tip === "donji") {
+        dijelovi.push(`Stranice: ${visina} x ${dubina} cm (2x)`);
+        dijelovi.push(`Dno: ${(sirina - 2*debljina).toFixed(1)} x ${dubina} cm`);
+        dijelovi.push(`Ukrute / gornja ploča za radnu ploču: ${(sirina - 2*debljina).toFixed(1)} x ${dubina} cm`);
+        dijelovi.push(`Leđa: ${sirina} x ${visina} x 0.8 cm`);
+        if(vrata === 1) {
+            dijelovi.push(`Vrata: ${sirina} x ${visina} cm (1 vrata)`);
+        } else {
+            dijelovi.push(`Vrata: ${(sirina/2).toFixed(1)} x ${visina} cm (2 vrata)`);
+        }
+    } else { // gornji elementi
+        dijelovi.push(`Stranice: ${visina} x ${dubina} cm (2x)`);
+        dijelovi.push(`Dno: ${(sirina - 2*debljina).toFixed(1)} x ${dubina} cm`);
+        dijelovi.push(`Gornja ploča: ${(sirina - 2*debljina).toFixed(1)} x ${dubina} cm`);
+        dijelovi.push(`Leđa: ${sirina} x ${visina} x 0.8 cm`);
+        if(vrata === 1) {
+            dijelovi.push(`Vrata: ${sirina} x ${visina} cm (1 vrata)`);
+        } else {
+            dijelovi.push(`Vrata: ${(sirina/2).toFixed(1)} x ${visina} cm (2 vrata)`);
+        }
+    }
+
+    document.getElementById("rezultat").innerHTML = dijelovi.map(d => `<p>${d}</p>`).join('');
+}
+</script>
+
+</body>
+</html>
